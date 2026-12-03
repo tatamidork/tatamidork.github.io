@@ -23,7 +23,7 @@ body {
   font-family: ByteBounce, serif;
   background-color: var(--main-colors-3);
 
-  &:has(.zoom) {
+  &:has(.pf-lightbox) {
     overflow: hidden;
   }
   
@@ -311,28 +311,15 @@ body {
     }
   }
 
+  /* ---------- Portfolio (data-driven: see data/Portfolio.js) ---------- */
   .portfolio {
 
     &.container {
       width: 100%;
       padding-top: 4rem;
-      /* display: flex;
-      justify-content: center;
-      height: 94%;
-      gap: 10px;
-      padding: 1rem 0;*/
-        
-      .zoom {
-        position: fixed;
-        z-index: 1;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 24vw;
-        
-        z-index: 9999;
-      }
-      
+      box-sizing: border-box;
+      color: var(--main-colors-2);
+
       .loading-message {
         position: fixed;
         top: 0;
@@ -342,316 +329,282 @@ body {
         justify-content: center;
         align-items: center;
         font-size: 92px;
-
-        &.hidden {
-          display: none;
-        }
-      }
-
-      > div {
-        flex: 0 0 120px;
-        border-radius: 0.5rem;
-        /* transition: 0.5s ease-in-out; */
-        cursor: pointer;
-        box-shadow: 1px 5px 15px black;
-        position: relative;
-        overflow: hidden;
-      }
-
-      .loading {
-        filter: blur(2px);
-      }
-
-      .fullscreen {
-        background-size: cover;
-        background-position: center;
-        height: 100%;
-
-        &.square {
-          width: 100%;
-          height: 100vw;
-        }
-
-        &.zoom-image-1 {
-          background-image: url('./assets/gif/1k\ ig.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-2 {
-          background-image: url('./assets/gif/arcade.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-3 {
-          background-image: url('./assets/gif/bass\ girl.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-4 {
-          background-image: url('./assets/gif/Chill.gif');
-        }
-        &.zoom-image-5 {
-          background-image: url('./assets/gif/Fresh\ air.gif');
-        }
-        &.zoom-image-6 {
-          background-image: url('./assets/gif/Galaga.gif');
-        }
-        &.zoom-image-7 {
-          background-image: url('./assets/gif/Gamegirl.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-8 {
-          background-image: url('./assets/gif/Halloween\ 25.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-9 {
-          background-image: url('./assets/gif/Hi.gif');
-          width: 80dvh;
-        }
-        &.zoom-image-10 {
-          background-image: url('./assets/gif/Kawaii.gif');
-          width: 53dvh;
-        }
-        &.zoom-image-11 {
-          background-image: url('./assets/gif/MENSAJE\ ES.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-12 {
-          background-image: url('./assets/gif/Nail\ art.gif');
-        }
-        &.zoom-image-13 {
-          background-image: url('./assets/gif/oishii.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-14 {
-          background-image: url('./assets/gif/Out\ of\ money.gif');
-          width: 60dvh;
-        }
-        &.zoom-image-15 {
-          background-image: url('./assets/gif/photo\ cute\ ES.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-16 {
-          background-image: url('./assets/gif/Plants.gif');
-          width: 52dvh;
-        }
-        &.zoom-image-17 {
-          background-image: url('./assets/gif/rain\ girl\ G.gif');
-          width: 54dvh;
-        }
-        &.zoom-image-18 {
-          background-image: url('./assets/gif/reze.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-19 {
-          background-image: url('./assets/gif/ride.gif');
-          width: 52dvh;
-        }
-        &.zoom-image-20 {
-          background-image: url('./assets/gif/Space\ girl\ G.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-21 {
-          background-image: url('./assets/gif/spring\ girl.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-22 {
-          background-image: url('./assets/gif/Stickers.gif');
-        }
-        &.zoom-image-23 {
-          background-image: url('./assets/gif/Swords.gif');
-        }
-        &.zoom-image-24 {
-          background-image: url('./assets/gif/travel\ ESP.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-25 {
-          background-image: url('./assets/gif/Victory.gif');
-        }
-        &.zoom-image-26 {
-          background-image: url('./assets/gif/Waiting.gif');
-          width: 57dvh;
-        }
-        &.zoom-image-27 {
-          background-image: url('./assets/gif/Wind.gif');
-        }
-        &.zoom-image-28 {
-          background-image: url('./assets/gif/Wish.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-29 {
-          background-image: url('./assets/gif/summer\ 2025.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-30 {
-          background-image: url('./assets/gif/Glitch.gif');
-        }
-        &.zoom-image-31 {
-          background-image: url('./assets/gif/Focus\ c.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-32 {
-          background-image: url('./assets/gif/Feel\ the\ breeze\ c.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-33 {
-          background-image: url('./assets/gif/san\ valentin\ frieren\ c.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-34 {
-          background-image: url('./assets/gif/Lunarnewyear26\ C.gif');
-          width: 56dvh;
-        }
-        &.zoom-image-35 {
-          background-image: url('./assets/gif/Misato\ photo\ c.gif');
-          width: 56dvh;
-        }
-      }
-      .items > * {/*mobile*/
-        height: 100px;
-        background-repeat: no-repeat;
-        background-position: 50%;
-        background-size: cover;
-
-        &:nth-of-type(1) {
-          background-image: url('./assets/png/1k\ cake\ static.png');
-          background-position-y: -44vw;
-        }
-        &:nth-of-type(2) {
-          background-image: url('./assets/png/arcade\ girl\ static.png');
-          background-position-y: -77vw;
-        }
-        &:nth-of-type(3) {
-          background-image: url('./assets/png/bass\ girl\ static.png');
-          background-position-y: -33vw;
-        }
-        &:nth-of-type(4) {
-          background-image: url('./assets/png/Stairs.png');
-          background-position-y: -49vw;
-        }
-        &:nth-of-type(5) {
-          background-image: url('./assets/png/fresh.png');
-          background-position-y: -27vw;
-        }
-        &:nth-of-type(6) {
-          background-image: url('./assets/png/Galaga.png');
-          background-position-y: -38vw;
-        }
-        &:nth-of-type(7) {
-          background-image: url('./assets/png/gamegirl\ static.png');
-          background-position-y: -55vw;
-        }
-        &:nth-of-type(8) {
-          background-image: url('./assets/png/Halloween\ 25\ static.png');
-          background-position-y: -66vw;
-        }
-        &:nth-of-type(9) {
-          background-image: url('./assets/png/sporty\ girl.png');
-          background-position-y: -55vw;
-        }
-        &:nth-of-type(10) {
-          background-image: url('./assets/png/Kakkoii.png');
-          background-position-y: -66vw;
-        }
-        &:nth-of-type(11) {
-          background-image: url('./assets/png/message\ static.png');
-          background-position-y: -16vw;
-        }
-        &:nth-of-type(12) {
-          background-image: url('./assets/png/nails.png');
-          background-position-y: -16vw;
-        }
-        &:nth-of-type(13) {
-          background-image: url('./assets/png/oishii\ static.png');
-          background-position-y: -55vw;
-        }
-        &:nth-of-type(14) {
-          background-image: url('./assets/png/gacha\ machine.png');
-          background-position-y: -66vw;
-        }
-        &:nth-of-type(15) {
-          background-image: url('./assets/png/sweet\ ph\ comic\ static.png');
-          background-position-y: -22vw;
-        }
-        &:nth-of-type(16) {
-          background-image: url('./assets/png/plants\ wallpaper.png');
-          background-position-y: -108vw;
-        }
-        &:nth-of-type(17) {
-          background-image: url('./assets/png/rain\ girl\ static.png');
-          background-position-y: -93vw;
-        }
-        &:nth-of-type(18) {
-          background-image: url('./assets/png/reze\ static.png');
-          background-position-y: -71vw;
-        }
-        &:nth-of-type(19) {
-          background-image: url('./assets/png/riding.png');
-          background-position-y: -91vw;
-        }
-        &:nth-of-type(20) {
-          background-image: url('./assets/png/Space\ girl\ static.png');
-          background-position-y: -38vw;
-        }
-        &:nth-of-type(21) {
-          background-image: url('./assets/png/spring\ girl\ static.png');
-          background-position-y: -66vw;
-        }
-        &:nth-of-type(22) {
-          background-image: url('./assets/png/stickers.png');
-          background-position-y: -38vw;
-        }
-        &:nth-of-type(23) {
-          background-image: url('./assets/png/reading\ swords.png');
-          background-position-y: -27vw;
-        }
-        &:nth-of-type(24) {
-          background-image: url('./assets/png/travel\ music\ static.png');
-          background-position-y: -71vw;
-        }
-        &:nth-of-type(25) {
-          background-image: url('./assets/png/portrait\ hat\ girl.png');
-          background-position-y: -27vw;
-        }
-        &:nth-of-type(26) {
-          background-image: url('./assets/png/cool\ girl\ static.png');
-          background-position-y: -66vw;
-        }
-        &:nth-of-type(27) {
-          background-image: url('./assets/gif/Wind.gif');
-          background-position-y: -19vw;
-        }
-        &:nth-of-type(28) {
-          background-image: url('./assets/png/window\ nostalgic\ static.png');
-          background-position-y: -83vw;
-        }
-        &:nth-of-type(29) {
-          background-image: url('./assets/png/summer\ 2025\ static.png');
-          background-position-y: -74vw;
-        }
-        &:nth-of-type(30) {
-          background-image: url('./assets/png/Glitch.png');
-          background-position-y: -38vw;
-        }
-        &:nth-of-type(31) {
-          background-image: url('./assets/png/Focus\ static.png');
-          background-position-y: -73vw;
-        }
-        &:nth-of-type(32) {
-          background-image: url('./assets/png/Feel\ the\ breeze\ static.png');
-          background-position-y: -66vw;
-        }
-        &:nth-of-type(33) {
-          background-image: url('./assets/png/san\ valentin\ frieren\ static.png');
-          background-position-y: -60vw;
-        }
-        &:nth-of-type(34) {
-          background-image: url('./assets/png/Lunarnewyear26\ Static.png');
-          background-position-y: -65vw;
-        }
-        &:nth-of-type(35) {
-          background-image: url('./assets/png/Misato\ photo\ static.png');
-          background-position-y: -70vw;
-        }
       }
     }
+
+    .pf-page {
+      max-width: 1100px; /* airy: the gallery does not span the whole screen */
+      box-sizing: border-box;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 4rem;
+    }
+
+    .pf-page-title {
+      margin: 1rem 0 0;
+      font-size: 3.5rem;
+      font-weight: normal;
+    }
+
+    .pf-section {
+      margin-top: 3rem;
+      scroll-margin-top: 5rem;
+    }
+
+    .pf-section-head {
+      border-bottom: 3px solid var(--main-colors-2);
+      margin-bottom: 1.5rem;
+
+      h2 {
+        margin: 0;
+        font-size: 2.4rem;
+        font-weight: normal;
+      }
+
+      .pf-subtitle {
+        margin: 0 0 .6rem;
+        font-size: 1.6rem;
+      }
+    }
+
+    .pf-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+
+      > li {
+        min-width: 0;
+      }
+    }
+
+    /* 3 color palette: masonry. Every work keeps its own proportions. */
+    .pf-masonry {
+      --pf-gap: clamp(1.25rem, 3vw, 2rem); /* space between works */
+      display: flex;
+      align-items: flex-start;
+      gap: var(--pf-gap);
+    }
+
+    .pf-masonry-column {
+      flex: 1 1 0;
+      min-width: 0;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--pf-gap);
+    }
+
+    .pf-tile {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 3px solid var(--main-colors-2);
+      background-color: var(--main-colors-2);
+      cursor: pointer;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto; /* natural proportions: no crop, no stretch */
+        min-height: 8rem;
+      }
+
+      &:hover,
+      &:focus-visible {
+        border-color: var(--main-colors-1);
+      }
+    }
+
+    /* full color: cards with info */
+    .pf-card {
+      display: flex;
+      flex-direction: column;
+      border: 3px solid var(--main-colors-2);
+      background-color: var(--main-colors-1);
+    }
+
+    .pf-card-media {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      border-bottom: 3px solid var(--main-colors-2);
+      background-color: var(--main-colors-2);
+      cursor: pointer;
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: min(80dvh, 720px);
+        object-fit: contain; /* never crops or stretches */
+      }
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--main-colors-3);
+      }
+    }
+
+    .pf-card-info {
+      padding: .8rem 1rem 1rem;
+    }
+
+    .pf-card-title {
+      margin: 0;
+      font-size: 2.2rem;
+      font-weight: normal;
+    }
+
+    .pf-card-description {
+      margin: .4rem 0 0;
+      font-size: 1.6rem;
+    }
+
+    .pf-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin: .8rem 0 0;
+      font-size: 1.3rem;
+    }
+
+    .pf-tag {
+      padding: 0 .5rem;
+      border: 2px solid currentColor;
+    }
+
+    img.is-upscaled {
+      image-rendering: pixelated;
+    }
+
+    /* buttons reuse the site's global .button look */
+    .pf-button {
+      font-family: inherit;
+      font-size: 2rem;
+      padding: .4rem 1.8rem;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .pf-more {
+      display: flex;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+
+    .pf-cta {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 3px solid var(--main-colors-2);
+      text-align: center;
+
+      h2 {
+        margin: 0 0 1rem;
+        font-size: 2.2rem;
+        font-weight: normal;
+      }
+    }
+
+    /* lightbox */
+    .pf-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      overflow: auto;
+      padding: 3.5rem 1rem 1.5rem;
+      box-sizing: border-box;
+      background-color: rgba(42, 31, 7, .97);
+      color: var(--main-colors-1);
+      cursor: pointer;
+    }
+
+    .pf-lightbox-close {
+      position: fixed;
+      top: .75rem;
+      right: .75rem;
+      z-index: 1;
+      width: 2.6rem;
+      height: 2.6rem;
+      padding: 0;
+      font-family: inherit;
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--main-colors-1);
+      background-color: var(--main-colors-2);
+      border: 3px solid var(--main-colors-1);
+      cursor: pointer;
+
+      &:hover,
+      &:focus-visible {
+        color: var(--main-colors-3);
+        border-color: var(--main-colors-3);
+      }
+    }
+
+    .pf-lightbox-figure {
+      --pf-chrome: 5rem; /* vertical space kept free around the image */
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      max-width: 100%;
+
+      &.is-detailed {
+        --pf-chrome: 14rem;
+      }
+    }
+
+    .pf-lightbox-image {
+      display: block;
+      /* scale to fit the screen using the real aspect ratio (set on load) */
+      width: min(100%, calc((100dvh - var(--pf-chrome)) * var(--pf-ratio, 1)));
+      height: auto;
+      border: 3px solid var(--main-colors-2);
+    }
+
+    .pf-lightbox-caption {
+      width: 100%;
+      max-width: 40rem;
+      cursor: default;
+
+      h3 {
+        margin: 0;
+        font-size: 2.2rem;
+        font-weight: normal;
+      }
+
+      p {
+        margin: .4rem 0 0;
+        font-size: 1.6rem;
+      }
+
+      .pf-tags {
+        font-size: 1.3rem;
+      }
+    }
+
+    @media screen and (min-width: 700px) {
+      .pf-grid-detailed {
+        grid-template-columns: repeat(2, 1fr);
+        align-items: start;
+      }
+
+      .pf-page-title {
+        font-size: 4rem;
+      }
+
+      .pf-section-head h2 {
+        font-size: 2.8rem;
+      }
+    }
+
   }
 
   .wallpapers {
@@ -787,7 +740,11 @@ body {
           }
         
           &.straw-hat {
-            background-image: url('./assets/wallpapers/Straw Hat Wall preview.png');
+            background-image: url('./assets/wallpapers/Straw Hat Wall preview.png');          
+          }
+        
+          &.flcl {
+            background-image: url('./assets/wallpapers/Flcl wall preview.png');
           }
         }
       }
@@ -985,133 +942,6 @@ body {
 
 @media screen and (min-width: 500px) {
   body {
-    .portfolio.container {
-
-      .fullscreen {
-        
-        &.square {
-          width: 100dvh;
-          height: 100dvh;
-        }
-      }
-      
-      .items {
-        display: flex;
-        flex-wrap: wrap;
-
-        > * {
-          flex: 1 0 20vw;
-
-          
-          &:nth-of-type(1) {
-            background-position-y: -8vw;
-          }
-          &:nth-of-type(2) {
-            background-position-y: -14vw;
-          }
-          &:nth-of-type(3) {
-            background-position-y: -6vw;
-          }
-          &:nth-of-type(4) {
-            background-position-y: -9vw;
-          }
-          &:nth-of-type(5) {
-            background-position-y: -5vw;
-          }
-          &:nth-of-type(6) {
-            background-position-y: -7vw;
-          }
-          &:nth-of-type(7) {
-            background-position-y: -10vw;
-          }
-          &:nth-of-type(8) {
-            background-position-y: -12vw;
-          }
-          &:nth-of-type(9) {
-            background-position-y: -10vw;
-          }
-          &:nth-of-type(10) {
-            background-position-y: -12vw;
-          }
-          &:nth-of-type(11) {
-            background-position-y: -3vw;
-          }
-          &:nth-of-type(12) {
-            background-position-y: -3vw;
-          }
-          &:nth-of-type(13) {
-            background-position-y: -10vw;
-          }
-          &:nth-of-type(14) {
-            background-position-y: -12vw;
-          }
-          &:nth-of-type(15) {
-            background-position-y: -4vw;
-          }
-          &:nth-of-type(16) {
-            background-position-y: -22vw;
-          }
-          &:nth-of-type(17) {
-            background-position-y: -17vw;
-          }
-          &:nth-of-type(18) {
-            background-position-y: -13vw;
-          }
-          &:nth-of-type(19) {
-            background-position-y: -18vw;
-          }
-          &:nth-of-type(20) {
-            background-position-y: -7vw;
-          }
-          &:nth-of-type(21) {
-            background-position-y: -12vw;
-          }
-          &:nth-of-type(22) {
-            background-position-y: -7vw;
-          }
-          &:nth-of-type(23) {
-            background-position-y: -5vw;
-          }
-          &:nth-of-type(24) {
-            background-position-y: -13vw;
-          }
-          &:nth-of-type(25) {
-            background-position-y: -5vw;
-          }
-          &:nth-of-type(26) {
-            background-position-y: -12vw;
-          }
-          &:nth-of-type(27) {
-            background-position-y: -3vw;
-          }
-          &:nth-of-type(28) {
-            background-position-y: -17vw;
-          }
-          &:nth-of-type(29) {
-            background-position-y: -15vw;
-          }
-          &:nth-of-type(30) {
-            background-position-y: -6vw;
-          }
-          &:nth-of-type(31) {
-            background-position-y: -15vw;
-          }
-          &:nth-of-type(32) {
-            background-position-y: -13vw;
-          }
-          &:nth-of-type(33) {
-            background-position-y: -12vw;
-          }
-          &:nth-of-type(34) {
-            background-position-y: -13vw;
-          }
-          &:nth-of-type(35) {
-            background-position-y: -14vw;
-          }
-        }
-      }
-    }
-
     .wallpapers {
       padding: 3vh 16vw;
 
