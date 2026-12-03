@@ -1,6 +1,14 @@
 const base = '/assets/wallpapers/';
 
 const data = {
+  "flcl": {
+    title: "Flcl",
+    key: "flcl",
+    source: `${base}Flcl wall preview.png`,
+    description: "Never Knows Best",
+    basePrice: 0,
+    releaseDate: "2026-12-03T00:00:00Z",
+  },  
   "Chunli": {
     title: "Chun-li",
     key: "Chunli",
