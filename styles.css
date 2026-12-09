@@ -482,6 +482,31 @@ body {
       image-rendering: pixelated;
     }
 
+    /* artwork: not selectable, not draggable, no long-press "save image" menu.
+       Clicks still reach the buttons / lightbox (the image just ignores the pointer). */
+    .pf-tile,
+    .pf-card-media,
+    .pf-lightbox-figure {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .pf-tile img,
+    .pf-card-media img,
+    .pf-lightbox-image {
+      -webkit-user-drag: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      pointer-events: none;
+    }
+
+    .pf-lightbox-caption {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
     /* buttons reuse the site's global .button look */
     .pf-button {
       font-family: inherit;
