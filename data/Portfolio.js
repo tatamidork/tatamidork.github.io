@@ -14,7 +14,10 @@
  *
  * FULL COLOR PIXEL ART  (fullColorArt)
  *   title        required
- *   image        required  shown uncropped, in the card and in the lightbox
+ *   image        required  full image (GIF or PNG), opened in the lightbox
+ *   thumbnail    optional  static PNG shown in the grid card; falls back to
+ *                          `image`. Cards are shown uncropped, so thumbnail
+ *                          and image should have the same proportions.
  *   description  optional  short text
  *   category     optional  e.g. "Commission", "Game Art", "Illustration"
  *   year         optional  e.g. "2026"
@@ -196,15 +199,55 @@ export const threeColorArt = [
   },
 ];
 
-// Nothing here yet: the FULL COLOR section stays hidden until this array has works.
-// Example entry:
-//
-// {
-//   title: "Your Work Title",
-//   image: "./assets/...",
-//   description: "Short description.",
-//   category: "Commission",
-//   year: "2026",
-// },
+// Titles are PROVISIONAL (taken from the file names); description, category and year
+// are empty on purpose: fill them in whenever you like (empty fields are not shown).
 export const fullColorArt = [
+    {
+    title: "transformation animation",
+    image: "./assets/full-color/transformation animation.gif",
+    thumbnail: "./assets/full-color/transformation animation.png",
+    description: "A short cutscene I created for a game demo that won 2nd place at the Flash Party 2026 Game Dev Competition.",
+    category: "Game art",
+    year: "2026",
+  },
+  {
+    title: "Girl praying turns evil",
+    image: "./assets/full-color/girl turn bad animation.gif",
+    thumbnail: "./assets/full-color/girl turn bad animation.png",
+    description: "A character animation created for a game demo that won 2nd place at the Flash Party 2026 Game Dev Competition.",
+    category: "Game art",
+    year: "2026",
+  },
+  {
+    title: "spritesheet 28x28",
+    image: "./assets/full-color/spitesheet 28x28.gif",
+    // thumbnail: "./assets/full-color/spitesheet 28x28.png", // uncomment once this PNG exists in assets/full-color/
+    description: "Character sprite created for a game that won 1st place in the Game Dev Competition at Flash Party 2025.",
+    category: "Game art",
+    year: "2025",
+  },
+  {
+    title: "spritesheet 64x64",
+    image: "./assets/full-color/spritesheet 64x64.gif",
+    // thumbnail: "./assets/full-color/spritesheet 64x64.png", // uncomment once this PNG exists in assets/full-color/
+    description: "Character sprite sheet created for a game developed for the Flash Party 2026 Game Dev Competition.",
+    category: "Game art",
+    year: "2026",
+  },
+  {
+    title: "Idle animation",
+    image: "./assets/full-color/bust animation.gif",
+    thumbnail: "./assets/full-color/bust animation.png",
+    description: "Idle portrait animation created for a character in a game developed for the Flash Party 2026 Game Dev Competition.",
+    category: "Game art",
+    year: "2026",
+  },
+  {
+    title: "lugia Wallpaper",
+    image: "./assets/full-color/lugia wallpaper.gif",
+    thumbnail: "./assets/full-color/lugia wallpaper.png",
+    description: "Animated Lugia wallpaper created as a custom commission.",
+    category: "Comission",
+    year: "2026",
+  },
 ];

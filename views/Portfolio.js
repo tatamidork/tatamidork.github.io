@@ -40,7 +40,7 @@ const currentColumnCount = () => (COLUMN_QUERIES.find(({ query }) => window.matc
 
 export default {
   template: /*html*/`
-    <div class="portfolio container">
+    <div class="portfolio container" @contextmenu="onArtworkEvent" @dragstart="onArtworkEvent">
       <main-header
         title="Portfolio"
       >
@@ -67,6 +67,7 @@ export default {
                   <img
                     :src="entry.work.thumbnail || entry.work.image"
                     :alt="entry.work.title"
+                    draggable="false"
                     decoding="async"
                     @load="onImageLoad"
                   >
@@ -99,8 +100,9 @@ export default {
                 @click="openWork(work, true, $event)"
               >
                 <img
-                  :src="work.image"
+                  :src="work.thumbnail || work.image"
                   :alt="work.title"
+                  draggable="false"
                   loading="lazy"
                   decoding="async"
                   @load="onImageLoad"
@@ -152,6 +154,7 @@ export default {
             class="pf-lightbox-image"
             :src="lightbox.work.image"
             :alt="lightbox.work.title"
+            draggable="false"
             @load="onLightboxImageLoad"
           >
           <figcaption class="pf-lightbox-caption" v-if="lightbox.detailed" @click.stop>
@@ -251,6 +254,14 @@ export default {
       lastFocused?.focus?.();
     };
 
+    // No "Save image as..." menu and no dragging on the artwork (thumbnails and lightbox).
+    // Text (titles, descriptions, links, buttons' keyboard use) keeps working as usual.
+    const onArtworkEvent = event => {
+      const el = event.target;
+      const isArtwork = el.closest && el.closest('img, .pf-tile, .pf-card-media, .pf-lightbox') && !el.closest('.pf-lightbox-caption');
+      if (isArtwork) event.preventDefault();
+    };
+
     const onKeydown = event => {
       if (!lightbox.value) return;
       if (event.key === 'Escape') {
@@ -278,6 +289,7 @@ export default {
       toggleFullColor: () => toggleList(fullColor, fullColorSection),
       openWork,
       closeLightbox,
+      onArtworkEvent,
       onImageLoad: event => markUpscaled(event.target),
       onLightboxImageLoad: event => {
         const img = event.target;
