@@ -1,16 +1,17 @@
-import { ref, computed, nextTick, onMounted, onUnmounted } from 'vue';
+import { ref, reactive, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
 
 import MainHeader from 'components/MainHeader.js';
-import { threeColorArt, fullColorArt, contactEmail } from 'data/Portfolio.js';
+import { threeColorArt, fullColorArt, videoArt, contactEmail } from 'data/Portfolio.js';
 
 // How many works are revealed initially and per "VIEW MORE" click.
 const THREE_COLOR_STEP = 6;
 const FULL_COLOR_STEP = 4;
 
 // Keeps only valid entries, so a typo in the data never renders a broken tile.
-const validWorks = (works, name) => works.filter(work => {
-  const ok = work && work.title && work.image;
-  if (!ok) console.warn(`[Portfolio] "${name}" entry ignored (needs title and image):`, work);
+// `mediaKey` is the required file field: "image" for the art galleries, "video" for videos.
+const validWorks = (works, name, mediaKey = 'image') => works.filter(work => {
+  const ok = work && work.title && work[mediaKey];
+  if (!ok) console.warn(`[Portfolio] "${name}" entry ignored (needs title and ${mediaKey}):`, work);
   return ok;
 });
 
@@ -40,7 +41,7 @@ const currentColumnCount = () => (COLUMN_QUERIES.find(({ query }) => window.matc
 
 export default {
   template: /*html*/`
-    <div class="portfolio container" @contextmenu="onArtworkEvent" @dragstart="onArtworkEvent">
+    <div class="portfolio container" ref="rootEl" @contextmenu="onArtworkEvent" @dragstart="onArtworkEvent">
       <main-header
         title="Portfolio"
       >
@@ -128,6 +129,42 @@ export default {
           </div>
         </section>
 
+        <section class="pf-section" aria-labelledby="pf-video-title" v-if="videoWorks.length">
+          <div class="pf-section-head">
+            <h2 id="pf-video-title">VIDEO &amp; ANIMATION</h2>
+          </div>
+
+          <ul class="pf-grid pf-grid-detailed">
+            <li v-for="(work, index) in videoWorks" :key="index" class="pf-card">
+              <button
+                class="pf-card-media pf-card-media-video"
+                :class="{ 'is-missing': !work.thumbnail || missingThumbnails[index] }"
+                type="button"
+                :aria-label="'Play ' + work.title"
+                @click="openVideo(work, $event)"
+              >
+                <img
+                  v-if="work.thumbnail"
+                  :src="work.thumbnail"
+                  :alt="work.title"
+                  draggable="false"
+                  loading="lazy"
+                  decoding="async"
+                  @load="onImageLoad"
+                  @error="missingThumbnails[index] = true"
+                >
+              </button>
+              <div class="pf-card-info">
+                <h3 class="pf-card-title">{{ work.title }}</h3>
+                <p class="pf-card-description" v-if="work.description">{{ work.description }}</p>
+                <p class="pf-tags" v-if="work.year">
+                  <span class="pf-tag">{{ work.year }}</span>
+                </p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
         <section class="pf-cta" aria-labelledby="pf-cta-title">
           <h2 id="pf-cta-title">HAVE A PROJECT IN MIND?</h2>
           <a class="button pf-button" :href="'mailto:' + contactEmail">GET IN TOUCH</a>
@@ -150,7 +187,24 @@ export default {
           @click.stop="closeLightbox"
         >X</button>
         <figure class="pf-lightbox-figure" :class="{ 'is-detailed': lightbox.detailed }">
+          <video
+            v-if="lightbox.video"
+            class="pf-lightbox-video"
+            ref="player"
+            :src="lightbox.work.video"
+            :poster="lightbox.work.thumbnail"
+            :aria-label="lightbox.work.title"
+            controls
+            controlslist="nodownload"
+            playsinline
+            autoplay
+            preload="metadata"
+            @contextmenu.prevent
+            @click.stop
+            @loadedmetadata="onLightboxVideoMetadata"
+          ></video>
           <img
+            v-else
             class="pf-lightbox-image"
             :src="lightbox.work.image"
             :alt="lightbox.work.title"
@@ -176,6 +230,7 @@ export default {
 
     const threeColorWorks = validWorks(threeColorArt, 'threeColorArt');
     const fullColorWorks = validWorks(fullColorArt, 'fullColorArt');
+    const videoWorks = validWorks(videoArt, 'videoArt', 'video');
 
     const threeColor = useProgressiveList(threeColorWorks, THREE_COLOR_STEP);
     const fullColor = useProgressiveList(fullColorWorks, FULL_COLOR_STEP);
@@ -183,7 +238,10 @@ export default {
     const threeColorSection = ref(null);
     const fullColorSection = ref(null);
     const closeButton = ref(null);
-    const lightbox = ref(null); // { work, detailed } while open
+    const rootEl = ref(null);
+    const player = ref(null);
+    const missingThumbnails = reactive({}); // video cards whose PNG failed to load
+    const lightbox = ref(null); // { work, detailed, video } while open
     const ready = ref(false);
 
     // Masonry: work N goes to column N % columns, so reading left to right,
@@ -240,6 +298,24 @@ export default {
       img.classList.toggle('is-upscaled', img.clientWidth > img.naturalWidth);
     };
 
+    // While the lightbox is open the page behind it is "inert": the keyboard
+    // (Tab) and assistive technology stay inside the lightbox.
+    watch(lightbox, isOpen => {
+      [...(rootEl.value?.children || [])].forEach(child => {
+        if (!child.classList.contains('pf-lightbox')) child.toggleAttribute('inert', !!isOpen);
+      });
+    });
+
+    const openVideo = async (work, event) => {
+      lastFocused = event?.currentTarget || document.activeElement;
+      lightbox.value = { work, detailed: true, video: true };
+      await nextTick();
+      closeButton.value?.focus();
+      // Started by the visitor's click on the card, so the browser allows sound.
+      // If it is ever blocked, the normal controls are still there.
+      player.value?.play()?.catch(() => {});
+    };
+
     const openWork = async (work, detailed, event) => {
       lastFocused = event?.currentTarget || document.activeElement;
       lightbox.value = { work, detailed };
@@ -249,6 +325,7 @@ export default {
 
     const closeLightbox = async () => {
       if (!lightbox.value) return;
+      player.value?.pause();
       lightbox.value = null;
       await nextTick();
       lastFocused?.focus?.();
@@ -266,8 +343,9 @@ export default {
       if (!lightbox.value) return;
       if (event.key === 'Escape') {
         closeLightbox();
-      } else if (event.key === 'Tab') {
+      } else if (event.key === 'Tab' && !lightbox.value.video) {
         event.preventDefault(); // the close button is the only focusable control
+        // (with a video, Tab works natively so the player controls can be reached)
         closeButton.value?.focus();
       }
     };
@@ -277,20 +355,32 @@ export default {
       threeColorColumns,
       fullColor,
       fullColorWorks,
+      videoWorks,
+      missingThumbnails,
       visibleThreeColorCount: threeColor.visibleCount,
       visibleFullColorCount: fullColor.visibleCount,
       threeColorSection,
       fullColorSection,
       closeButton,
+      rootEl,
+      player,
       lightbox,
       ready,
       contactEmail,
       toggleThreeColor: () => toggleList(threeColor, threeColorSection),
       toggleFullColor: () => toggleList(fullColor, fullColorSection),
       openWork,
+      openVideo,
       closeLightbox,
       onArtworkEvent,
       onImageLoad: event => markUpscaled(event.target),
+      onLightboxVideoMetadata: event => {
+        const video = event.target;
+        // Same idea as the images: the CSS fits the player to the screen using the real ratio.
+        if (video.videoWidth && video.videoHeight) {
+          video.style.setProperty('--pf-ratio', (video.videoWidth / video.videoHeight).toFixed(5));
+        }
+      },
       onLightboxImageLoad: event => {
         const img = event.target;
         // The CSS uses the real aspect ratio to scale the image to the screen.
