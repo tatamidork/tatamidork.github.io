@@ -507,6 +507,69 @@ body {
       user-select: text;
     }
 
+    /* video & animation: cards reuse the Full Color look; the lightbox plays the video */
+    .pf-section-head h2:last-child {
+      margin-bottom: .6rem;
+    }
+
+    .pf-card-media-video {
+      position: relative;
+    }
+
+    .pf-card-media-video.is-missing {
+      aspect-ratio: 16 / 9; /* no thumbnail yet: dark placeholder, still clickable */
+    }
+
+    .pf-card-media-video.is-missing img {
+      display: none;
+    }
+
+    .pf-card-media-video::before,
+    .pf-card-media-video::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+    }
+
+    .pf-card-media-video::before {
+      width: 4.5rem;
+      height: 4.5rem;
+      transform: translate(-50%, -50%);
+      box-sizing: border-box;
+      background-color: var(--main-colors-2);
+      border: 3px solid var(--main-colors-1);
+    }
+
+    .pf-card-media-video::after {
+      transform: translate(-35%, -50%);
+      border-top: .9rem solid transparent;
+      border-bottom: .9rem solid transparent;
+      border-left: 1.4rem solid var(--main-colors-1);
+    }
+
+    .pf-card-media-video:hover::before,
+    .pf-card-media-video:focus-visible::before {
+      background-color: var(--main-colors-1);
+    }
+
+    .pf-card-media-video:hover::after,
+    .pf-card-media-video:focus-visible::after {
+      border-left-color: var(--main-colors-2);
+    }
+
+    .pf-lightbox-video {
+      display: block;
+      /* fit to the screen using the real ratio (set when the metadata loads) */
+      width: min(100%, calc((100dvh - var(--pf-chrome)) * var(--pf-ratio, 1.7778)));
+      height: auto;
+      aspect-ratio: var(--pf-ratio, 1.7778);
+      object-fit: contain; /* never crops or stretches */
+      border: 3px solid var(--main-colors-2);
+      background-color: var(--main-colors-2);
+      cursor: default;
+    }
+
     /* buttons reuse the site's global .button look */
     .pf-button {
       font-family: inherit;
