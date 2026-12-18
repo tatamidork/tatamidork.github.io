@@ -834,6 +834,10 @@ body {
           &.flcl {
             background-image: url('./assets/wallpapers/Flcl wall preview.png');
           }
+          
+          &.Piccolo {
+            background-image: url('./assets/wallpapers/Piccolo wall preview.png');
+          }
         }
       }
     }

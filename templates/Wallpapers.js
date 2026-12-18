@@ -40,8 +40,8 @@ export default /*html*/`
           &nbsp;&nbsp;Animated version (MP4)<br>
           &nbsp;&nbsp;Static version (PNG)<br>
           Optimized for:<br>
-          &nbsp;&nbsp;Android - 1440 x 3200 px<br>
-          &nbsp;&nbsp;Iphone - 1170 x 2535 px<br>
+          &nbsp;&nbsp;Android - 1600 x 3200 px<br>
+          &nbsp;&nbsp;iPad / Tablet - 2048 x 2736 px<br>
         </div>
       </div>
     </div>
