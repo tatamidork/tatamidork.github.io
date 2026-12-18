@@ -1,6 +1,14 @@
 const base = '/assets/wallpapers/';
 
 const data = {
+  "Piccolo": {
+    title: "Piccolo",
+    key: "Piccolo",
+    source: `${base}Piccolo wall preview.png`,
+    description: "Best Piccolo Outfit!",
+    basePrice: 0,
+    releaseDate: "2026-12-18T00:00:00Z",
+  },  
   "flcl": {
     title: "Flcl",
     key: "flcl",
